@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  php-lint:
+    name: PHP ${{ matrix.php }} Lint
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: [ '7.4', '8.1', '8.2', '8.3', '8.4', '8.5' ]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP ${{ matrix.php }}
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: none
+
+      - name: Run PHP syntax check across all files
+        run: |
+          find . -type f -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
+
+  asset-check:
+    name: Lucide Asset Integrity Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Verify lucide.woff2, lucide.json & scoped lucide.css
+        run: |
+          node -e "
+            const fs = require('fs');
+            if (!fs.existsSync('assets/lucide.woff2')) throw new Error('Missing assets/lucide.woff2');
+            const json = JSON.parse(fs.readFileSync('assets/lucide.json', 'utf8'));
+            if (!Array.isArray(json.icons) || json.icons.length < 2000) throw new Error('Unexpected icon count: ' + (json.icons && json.icons.length));
+            if (!json.icons.includes('sparkles')) throw new Error('Missing default sparkles icon');
+            const css = fs.readFileSync('assets/lucide.css', 'utf8');
+            if (!css.includes('font-display: swap')) throw new Error('Missing font-display: swap');
+            if (/^\s*\[class\^=\"icon-\"\]/m.test(css)) throw new Error('Unscoped global [class^=\"icon-\"] selector found');
+            console.log('ASSETS_OK:', json.icons.length, 'icons');
+          "

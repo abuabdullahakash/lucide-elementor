@@ -1,0 +1,14 @@
+.elementor-icons-manager__tab-item .lucide[class^="icon-"],
+.elementor-icons-manager__tab-item .lucide[class*=" icon-"],
+.elementor-icons-manager__icon .lucide[class^="icon-"],
+.elementor-icons-manager__icon .lucide[class*=" icon-"],
+#elementor-icons-manager__main .lucide[class^="icon-"],
+#elementor-icons-manager__main .lucide[class*=" icon-"],
+.elementor-icons-manager .lucide[class^="icon-"],
+.elementor-icons-manager .lucide[class*=" icon-"] {
+	font-size: 32px !important;
+	line-height: 1 !important;
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+}

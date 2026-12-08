@@ -1,0 +1,32 @@
+name: Release Plugin ZIP
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package-and-release:
+    name: Build WordPress Plugin ZIP
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Package lucide-elementor.zip
+        run: |
+          mkdir -p /tmp/pkg/lucide-elementor
+          cp -r lucide-elementor.php readme.txt LICENSE CHANGELOG.md assets includes widgets /tmp/pkg/lucide-elementor/
+          cd /tmp/pkg
+          zip -r "${{ github.workspace }}/lucide-elementor.zip" lucide-elementor/
+          ls -lh "${{ github.workspace }}/lucide-elementor.zip"
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: lucide-elementor.zip
+          generate_release_notes: true
