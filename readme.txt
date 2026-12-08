@@ -1,21 +1,22 @@
 === Lucide Elementor Addon ===
 Contributors: abuabdullahakash
-Tags: elementor, icons, lucide, widget, icon library
+Tags: elementor, jetengine, icons, lucide, widget, icon library
 Requires at least: 5.8
 Tested up to: 7.1
-Stable tag: 2.0.0
+Stable tag: 2.1.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Ultra-lightweight Lucide Icons (v1.89.0) integration and custom icon widget for Elementor.
+Ultra-lightweight Lucide Icons (v1.89.0) integration for Elementor and JetEngine Iconpicker, plus a custom Elementor icon widget.
 
 == Description ==
 
-Lucide Elementor Addon integrates the updated Lucide Icons (`v1.89.0`) library natively into the Elementor Icon Manager. Search, pick, style, rotate, and frame over 2,500 crisp icon glyphs (`lucide-static` v1.89.0) directly inside any Elementor widget using `woff2`-only webfont delivery and strictly scoped CSS.
+Lucide Elementor Addon integrates the updated Lucide Icons (`v1.89.0`) library natively into both the Elementor Icon Manager and Crocoblock JetEngine Iconpicker fields. Search, pick, style, rotate, and frame over 2,500 crisp icon glyphs (`lucide-static` v1.89.0) across Elementor widgets and JetEngine Meta Boxes / CPTs / Repeaters using `woff2`-only webfont delivery and strictly scoped CSS.
 
 = Features =
 * **Updated Lucide v1.89.0 Library:** 2,500+ crisp vector icon entries (`lucide.json`) powered by `lucide-static` v1.89.0.
+* **Native JetEngine Iconpicker Support:** Registers **Lucide Icons** directly inside JetEngine Meta Fields / CPT / Repeater **Icon Library** dropdowns (`JetEngine 3.4+`) with lazy-loaded JSON and conditional frontend CSS enqueue via **Embed icon from Iconpicker**.
 * **Ultra-Lightweight `woff2`-Only Bundle:** Removed legacy `19.14 MB` SVG/EOT/TTF/WOFF font files for a ~98% smaller plugin footprint with `font-display: swap`.
 * **Conflict-Free CSS Scoping:** All selectors are strictly scoped to `.lucide` (`.lucide[class^="icon-"]`) so WooCommerce, JetEngine, and third-party themes using `.icon-*` never conflict.
 * **Dedicated Lucide Icon Widget + Border Controls:** Includes native styling, hover states, stacking/framing shapes, dynamic links, and custom border controls for Elementor's Icon widget.
@@ -36,6 +37,10 @@ No, this plugin works cleanly with Elementor Free and Pro (v3.0.0 or greater).
 No. It serves a single compressed `.woff2` font with `font-display: swap`, and every selector is scoped strictly under `.lucide`.
 
 == Changelog ==
+
+= 2.1.0 =
+* Added native **JetEngine Iconpicker (`Icon Library`)** integration via `jet-engine/icons-manager/icons-data` (registers **Lucide Icons** with lazy-loaded, validated icon slugs and conditional frontend CSS enqueue via `Embed icon from Iconpicker`).
+* Decoupled plugin bootstrap (`plugins_loaded` priority 20) so JetEngine integration works independently even when Elementor is inactive.
 
 = 2.0.0 =
 * Updated bundled Lucide Icons from v1.21.0 (1,737 entries) to v1.89.0 (2,506 icon classes/aliases).

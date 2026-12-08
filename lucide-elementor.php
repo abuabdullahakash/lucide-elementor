@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       Lucide Elementor Addon
- * Description:       Ultra-lightweight Lucide Icons (v1.89.0) integration and custom icon widget for Elementor.
- * Version:           2.0.0
+ * Description:       Ultra-lightweight Lucide Icons (v1.89.0) integration for Elementor and JetEngine Iconpicker, plus a custom Elementor icon widget.
+ * Version:           2.1.0
  * Requires at least: 5.8
  * Tested up to:      7.1
  * Requires PHP:      7.4
@@ -21,13 +21,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LUCIDE_ELEMENTOR_VERSION', '2.0.0' );
+define( 'LUCIDE_ELEMENTOR_VERSION', '2.1.0' );
 define( 'LUCIDE_ELEMENTOR_LUCIDE_VERSION', '1.89.0' );
 define( 'LUCIDE_ELEMENTOR_FILE', __FILE__ );
 
 final class Lucide_Elementor_Addon {
 
-	const VERSION                   = '2.0.0';
+	const VERSION                   = '2.1.0';
 	const MINIMUM_ELEMENTOR_VERSION = '3.0.0';
 	const MINIMUM_PHP_VERSION       = '7.4';
 
@@ -42,7 +42,7 @@ final class Lucide_Elementor_Addon {
 
 	public function __construct() {
 		add_action( 'init', [ $this, 'load_textdomain' ] );
-		add_action( 'plugins_loaded', [ $this, 'init' ] );
+		add_action( 'plugins_loaded', [ $this, 'init' ], 20 );
 	}
 
 	public function load_textdomain() {
@@ -54,22 +54,30 @@ final class Lucide_Elementor_Addon {
 	}
 
 	public function init() {
-		if ( ! did_action( 'elementor/loaded' ) ) {
-			add_action( 'admin_notices', [ $this, 'admin_notice_missing_main_plugin' ] );
-			return;
-		}
-
-		if ( ! defined( 'ELEMENTOR_VERSION' ) || ! version_compare( ELEMENTOR_VERSION, self::MINIMUM_ELEMENTOR_VERSION, '>=' ) ) {
-			add_action( 'admin_notices', [ $this, 'admin_notice_minimum_elementor_version' ] );
-			return;
-		}
-
 		if ( version_compare( PHP_VERSION, self::MINIMUM_PHP_VERSION, '<' ) ) {
 			add_action( 'admin_notices', [ $this, 'admin_notice_minimum_php_version' ] );
 			return;
 		}
 
-		require_once __DIR__ . '/includes/class-plugin.php';
+		$has_elementor = did_action( 'elementor/loaded' );
+		$has_jetengine = class_exists( 'Jet_Engine' ) || function_exists( 'jet_engine' );
+
+		if ( ! $has_elementor && ! $has_jetengine ) {
+			add_action( 'admin_notices', [ $this, 'admin_notice_missing_main_plugin' ] );
+			return;
+		}
+
+		if ( $has_elementor ) {
+			if ( ! defined( 'ELEMENTOR_VERSION' ) || ! version_compare( ELEMENTOR_VERSION, self::MINIMUM_ELEMENTOR_VERSION, '>=' ) ) {
+				add_action( 'admin_notices', [ $this, 'admin_notice_minimum_elementor_version' ] );
+			} else {
+				require_once __DIR__ . '/includes/class-plugin.php';
+			}
+		}
+
+		if ( $has_jetengine ) {
+			require_once __DIR__ . '/includes/class-jetengine-integration.php';
+		}
 	}
 
 	public function admin_notice_missing_main_plugin() {
@@ -78,9 +86,10 @@ final class Lucide_Elementor_Addon {
 		}
 
 		$message = sprintf(
-			esc_html__( '"%1$s" requires "%2$s" to be installed and activated.', 'lucide-elementor' ),
+			esc_html__( '"%1$s" requires "%2$s" or "%3$s" to be installed and activated.', 'lucide-elementor' ),
 			'<strong>' . esc_html__( 'Lucide Elementor Addon', 'lucide-elementor' ) . '</strong>',
-			'<strong>' . esc_html__( 'Elementor', 'lucide-elementor' ) . '</strong>'
+			'<strong>' . esc_html__( 'Elementor', 'lucide-elementor' ) . '</strong>',
+			'<strong>' . esc_html__( 'JetEngine', 'lucide-elementor' ) . '</strong>'
 		);
 
 		printf( '<div class="notice notice-warning is-dismissible"><p>%1$s</p></div>', wp_kses_post( $message ) );

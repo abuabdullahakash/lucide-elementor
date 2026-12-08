@@ -4,6 +4,15 @@ All notable changes to **Lucide Elementor Addon** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] - 2026-12-09
+
+### Added
+- **Native JetEngine Iconpicker Integration (`includes/class-jetengine-integration.php`):** Hooked `jet-engine/icons-manager/icons-data` at priority `20` to register **Lucide Icons** inside JetEngine Meta Boxes, CPTs, and Repeaters (`Icon Library` dropdown), with lazy-loaded JSON parsing, request-scoped caching, and conditional frontend CSS loading via JetEngine's `Embed icon from Iconpicker` callback.
+
+### Changed & Hardened
+- **Decoupled Bootstrap (`lucide-elementor.php`):** Updated `plugins_loaded` hook to priority `20` and separated Elementor vs. JetEngine checks so JetEngine integration works cleanly even if Elementor is inactive.
+- **Strict Icon Slug Validation & Reliable File Path Lookup:** Replaced JetEngine's brittle URL-to-path `fetchJson` override at priority `20` with `plugin_dir_path()`, `file_get_contents()`, and strict `/^[a-z0-9-]+$/` slug filtering.
+
 ## [2.0.0] - 2026-12-08
 
 ### Added

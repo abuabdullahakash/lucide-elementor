@@ -1,8 +1,8 @@
 # Lucide Elementor Addon
 
-Ultra-lightweight **Lucide Icons (`v1.89.0`)** integration and custom Elementor Icon widget with conflict-free CSS scoping, `woff2`-only delivery, and full Elementor styling controls.
+Ultra-lightweight **Lucide Icons (`v1.89.0`)** integration for **Elementor** and **JetEngine Iconpicker**, plus a custom Elementor Icon widget with conflict-free CSS scoping, `woff2`-only delivery, and full styling controls.
 
-[![Download Plugin ZIP](https://img.shields.io/badge/Download%20Plugin%20ZIP-v2.0.0%20(1--Click%20Install)-2563eb?style=for-the-badge&logo=wordpress&logoColor=white)](https://github.com/abuabdullahakash/lucide-elementor/releases/latest/download/lucide-elementor.zip)
+[![Download Plugin ZIP](https://img.shields.io/badge/Download%20Plugin%20ZIP-v2.1.0%20(1--Click%20Install)-2563eb?style=for-the-badge&logo=wordpress&logoColor=white)](https://github.com/abuabdullahakash/lucide-elementor/releases/latest/download/lucide-elementor.zip)
 
 [![CI](https://github.com/abuabdullahakash/lucide-elementor/actions/workflows/ci.yml/badge.svg)](https://github.com/abuabdullahakash/lucide-elementor/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/abuabdullahakash/lucide-elementor?label=release)](https://github.com/abuabdullahakash/lucide-elementor/releases/latest)
@@ -11,6 +11,7 @@ Ultra-lightweight **Lucide Icons (`v1.89.0`)** integration and custom Elementor 
 ![PHP 7.4 - 8.5](https://img.shields.io/badge/PHP-7.4%20--%208.5-777bb4?logo=php&logoColor=white)
 ![Lucide v1.89.0](https://img.shields.io/badge/Lucide%20Icons-v1.89.0%20(2506%20classes)-059669)
 ![Elementor 3.0+](https://img.shields.io/badge/Elementor-3.0%2B-92003b)
+![JetEngine 3.4+](https://img.shields.io/badge/JetEngine-3.4%2B-0284c7)
 [![License: GPL v2+](https://img.shields.io/badge/License-GPLv2%2B-orange.svg)](LICENSE)
 
 ---
@@ -45,6 +46,11 @@ Every native Elementor widget that supports the Icon Manager (**Icon**, **Icon B
 ### 3. Extended Border Controls on Core Elementor `Icon` Widget
 Adds **Custom Border Width** and **Normal / Hover Border Color** directly inside Elementor's core Icon widget **Style → Icon** section.
 
+### 4. JetEngine Iconpicker (`Icon Library`) Integration
+1. In any JetEngine Meta Box, CPT, or Repeater field, set **Field type** to **Iconpicker** and select **Lucide Icons** in **Icon Library** (`JetEngine 3.4+`).
+2. On Post Edit screens, search across all `2,506` Lucide icons (such as `layout-grid`, `layout-dashboard`, or `sparkles`) inside JetEngine's picker.
+3. On the frontend, display saved icons using JetEngine **Dynamic Field → Filter field output → Embed icon from Iconpicker** — `lucide.css` loads automatically and conditionally only on pages rendering a Lucide icon.
+
 ---
 
 ## Architecture
@@ -56,7 +62,8 @@ lucide-elementor/
 ├── CHANGELOG.md                 # Release notes
 ├── LICENSE                      # GNU GPLv2+ license
 ├── includes/
-│   └── class-plugin.php         # Registers Elementor tab, editor CSS, widget & icon border controls
+│   ├── class-plugin.php                 # Registers Elementor tab, editor CSS, widget & icon border controls
+│   └── class-jetengine-integration.php  # Registers Lucide Icons in JetEngine Iconpicker Icon Library
 ├── widgets/
 │   └── class-icon-widget.php    # Elementor Lucide Icon widget + Backbone live preview template
 └── assets/
